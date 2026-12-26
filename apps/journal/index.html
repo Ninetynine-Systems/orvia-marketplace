@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>Journal</h1>
+  <label for="entry">Today’s entry</label>
+  <textarea id="entry" rows="6" disabled></textarea>
+  <button id="save" disabled>Save</button>
+  <button id="reload" hidden>Read latest copy</button>
+  <p role="status">Opening…</p>
+  <section hidden><h2>Saved copy</h2><pre></pre></section>
+</main>
+<script type="module" src="entry.mjs"></script>
+</html>

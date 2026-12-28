@@ -37,6 +37,18 @@ async function refresh() {
 
 try {
     const sdk = await connect({apiMajor:1, minimumApiMinor:0});
+    if (entry && sdk.capabilities.has("view.getInfo")) {
+        // The page draws behind the system bars, so it keeps its own content clear of them and of the keyboard.
+        const fit = async () => {
+            const info = await sdk.view.getInfo().catch(() => null);
+            if (!info) return;
+            const {top, right, bottom, left} = info.insets;
+            document.body.style.padding = [top, right, Math.max(bottom, info.keyboardInset ?? 0), left]
+                .map(size => size + "px").join(" ");
+        };
+        sdk.subscribe(event => { if (event.type === "viewChanged") void fit(); });
+        await fit();
+    }
     dir = await sdk.fs.app({mode:entry ? "readwrite" : "read"});
     await refresh();
     if (entry) {

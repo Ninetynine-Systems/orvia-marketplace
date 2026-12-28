@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "publisherId": "publisher.orvia-examples",
   "packageId": "journal",
-  "releaseVersion": "1.0.7",
+  "releaseVersion": "1.0.8",
   "sdk": { "apiMajor": 1, "minimumApiMinor": 0 },
-  "presentation": { "deviceClasses": ["phone", "tablet", "pc"], "orientations": ["portrait", "landscape"] },
+  "presentation": { "deviceClasses": ["phone", "tablet", "pc"], "orientations": ["portrait", "landscape"], "edgeToEdge": true },
   "listing": {
     "name": "Journal",
     "summary": "One page to write on",
@@ -16,7 +16,7 @@
       { "file": "pictures/writing.png", "alt": "Today's entry with a few lines and a Save button" },
       { "file": "pictures/dark.png", "alt": "The same entry in dark mode" }
     ],
-    "whatsNew": "More room to write, clearer colors in light and dark, and a new icon."
+    "whatsNew": "The page now fills the whole screen, in one color from top to bottom."
   },
   "data": { "version": 1, "readableDataVersions": [1] },
   "entries": [
@@ -25,6 +25,8 @@
       "placements": ["grid", "dock", "fullscreen"],
       "capabilities": { "required": [
         { "operation": "fs.openDirectory", "scope": { "space": "app", "mode": "readwrite" } }
+      ], "optional": [
+        { "operation": "orvia.view.getInfo@1", "scope": {} }
       ] }
     },
     {

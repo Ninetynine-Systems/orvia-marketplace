@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "publisherId": "publisher.orvia-examples",
   "packageId": "journal",
-  "releaseVersion": "1.0.9",
+  "releaseVersion": "1.0.10",
   "sdk": { "apiMajor": 1, "minimumApiMinor": 0 },
   "presentation": { "deviceClasses": ["phone", "tablet", "pc"], "orientations": ["portrait", "landscape"], "edgeToEdge": true },
   "listing": {

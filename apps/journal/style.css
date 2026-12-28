@@ -6,8 +6,9 @@
 @media (prefers-color-scheme: dark) {
     :root { --page: #11161c; --paper: #1b222b; --ink: #e8edf3; --quiet: #aab5c1; --line: #7b8794; --main: #a9cdf0; --on-main: #0d2236; }
 }
-body { margin: 0; background: var(--page); color: var(--ink); }
-main { margin: 0 auto; max-width: 38rem; padding: clamp(.75rem, 5vw, 2rem); }
+body { margin: 0; box-sizing: border-box; height: 100dvh; background: var(--page); color: var(--ink); }
+/* Only this part scrolls, so the text never goes under the clock. */
+main { box-sizing: border-box; height: 100%; overflow-y: auto; padding: clamp(.75rem, 5vw, 2rem) max(clamp(.75rem, 5vw, 2rem), 50% - 19rem); }
 h1, h2 { line-height: 1.2; margin: 0 0 .5em; font-size: clamp(1.125rem, 6vw, 1.75rem); }
 h2 { font-size: 1.125rem; margin-top: 1.5em; }
 label { color: var(--quiet); }

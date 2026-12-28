@@ -1,11 +1,26 @@
-html { color-scheme: light dark; font: 100%/1.5 system-ui, sans-serif; }
-main { margin: 0 auto; max-width: 38rem; padding: clamp(.5rem, 4vw, 2rem); }
-h1, h2 { line-height: 1.2; margin: 0 0 .7em; font-size: clamp(1.125rem, 6vw, 2rem); }
-textarea, button { border-radius: .6rem; border: 1px solid; font: inherit; color: inherit; padding: .65em; }
-textarea { display: block; box-sizing: border-box; width: 100%; margin: .5em 0 1em; }
-button { min-height: 44px; background: #075950; color: white; padding-inline: 1.25em; }
+:root {
+    color-scheme: light dark;
+    --page: #f4f6f9; --paper: #ffffff; --ink: #1b2430; --quiet: #54606e; --line: #7b8794; --main: #1f4e79; --on-main: #ffffff;
+    font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+    :root { --page: #11161c; --paper: #1b222b; --ink: #e8edf3; --quiet: #aab5c1; --line: #7b8794; --main: #a9cdf0; --on-main: #0d2236; }
+}
+body { margin: 0; background: var(--page); color: var(--ink); }
+main { margin: 0 auto; max-width: 38rem; padding: clamp(.75rem, 5vw, 2rem); }
+h1, h2 { line-height: 1.2; margin: 0 0 .5em; font-size: clamp(1.125rem, 6vw, 1.75rem); }
+h2 { font-size: 1.125rem; margin-top: 1.5em; }
+label { color: var(--quiet); }
+textarea, button { border-radius: .75rem; font: inherit; }
+textarea {
+    display: block; box-sizing: border-box; width: 100%; min-height: 45vh; margin: .5em 0 1em; padding: 1em;
+    border: 1px solid var(--line); background: var(--paper); color: inherit; resize: vertical;
+}
+button { min-height: 48px; border: 0; background: var(--main); color: var(--on-main); font-weight: 600; padding: .65em 1.5em; }
+#save { width: 100%; }
+#reload { margin-top: .75rem; }
 button:disabled { opacity: .6; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-button:focus-visible { outline-color: CanvasText; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 0; }
+[role=status] { color: var(--quiet); }
 [role=status]:empty { margin: 0; }

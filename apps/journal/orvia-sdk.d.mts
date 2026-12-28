@@ -253,6 +253,7 @@ interface PublicScopes {
     "packages.installed": Empty;
     "packages.open": Empty;
     "packages.picture": Empty;
+    "packages.report": Empty;
     "packages.requestInstall": Empty;
     "packages.requestUninstall": Empty;
     "permissions.openSettings": Empty;
@@ -463,11 +464,13 @@ export interface OrviaSession {
         /** Declare the call. It reads the host's Marketplace list and asks no question. */
         get(id: string, options?: OperationOptions): Promise<MarketplaceDetails>;
         /** One entry grant lets the entry see which packages this profile has installed. */
-        installed(options?: OperationOptions): Promise<{apps: InstalledPackage[]}>;
+        installed(options?: OperationOptions): Promise<{apps: InstalledPackage[], recent?: PackageUpdate[]}>;
         /** Declare the call. It opens an installed package from a user action and returns nothing. */
         open(id: string, options?: OperationOptions): Promise<void>;
         /** Declare the call. It reads the host's Marketplace list and asks no question. */
         picture(file: string, options?: OperationOptions): Promise<string>;
+        /** Declare the call. It opens the person's mail app with a report filled in and returns nothing. */
+        report(id: string, options?: OperationOptions): Promise<void>;
         /** Declare the call. It adds no question of its own. The host draws its install, update or uninstall question and only the person can answer it. */
         requestInstall(id: string, options?: OperationOptions): Promise<PackageRequestResult>;
         /** Declare the call. It adds no question of its own. The host draws its install, update or uninstall question and only the person can answer it. */
@@ -1082,6 +1085,18 @@ export interface InstalledPackage {
     readonly label: PackageLabel;
     /** The listed version that waits for the person's OK. */
     readonly update?: string;
+}
+
+/** One finished install or update, for an Updates page. */
+export interface PackageUpdate {
+    readonly id: string;
+    readonly name: string;
+    readonly releaseVersion: string;
+    /** The day it happened, as YYYY-MM-DD. */
+    readonly day: string;
+    readonly whatsNew?: string;
+    /** Who started it: the person, Orvia's assistant or the background check. */
+    readonly by: "person" | "assistant" | "background";
 }
 
 export interface PhotoStripPlace { left: number; top: number; width: number; height: number }

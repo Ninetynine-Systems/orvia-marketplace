@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "publisherId": "publisher.orvia-examples",
   "packageId": "journal",
-  "releaseVersion": "1.0.6",
+  "releaseVersion": "1.0.7",
   "sdk": { "apiMajor": 1, "minimumApiMinor": 0 },
   "presentation": { "deviceClasses": ["phone", "tablet", "pc"], "orientations": ["portrait", "landscape"] },
   "listing": {
@@ -10,19 +10,25 @@
     "summary": "One page to write on",
     "description": "Write a few lines and save them. A widget shows what you saved. The text stays in the app's own folder.",
     "subject": "Notes",
-    "maker": "NinetyNine Systems"
+    "maker": "NinetyNine Systems",
+    "icon": "icon.svg",
+    "pictures": [
+      { "file": "pictures/writing.png", "alt": "Today's entry with a few lines and a Save button" },
+      { "file": "pictures/dark.png", "alt": "The same entry in dark mode" }
+    ],
+    "whatsNew": "More room to write, clearer colors in light and dark, and a new icon."
   },
   "data": { "version": 1, "readableDataVersions": [1] },
   "entries": [
     {
-      "id": "journal", "label": "Journal", "kind": "app", "path": "index.html",
+      "id": "journal", "label": "Journal", "kind": "app", "path": "index.html", "icon": "icon.svg",
       "placements": ["grid", "dock", "fullscreen"],
       "capabilities": { "required": [
         { "operation": "fs.openDirectory", "scope": { "space": "app", "mode": "readwrite" } }
       ] }
     },
     {
-      "id": "excerpt", "label": "Latest entry", "kind": "widget", "path": "widget.html",
+      "id": "excerpt", "label": "Latest entry", "kind": "widget", "path": "widget.html", "icon": "icon.svg",
       "placements": ["today", "grid"], "size": { "w": 2, "h": 2 },
       "capabilities": { "required": [
         { "operation": "fs.openDirectory", "scope": { "space": "app", "mode": "read" } }

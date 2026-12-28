@@ -93,6 +93,7 @@ const methods = Object.freeze({
     "packages.requestInstall": "orvia.packages.requestInstall@1",
     "packages.requestUninstall": "orvia.packages.requestUninstall@1",
     "packages.open": "orvia.packages.open@1",
+    "packages.report": "orvia.packages.report@1",
     "packages.installed": "orvia.packages.installed@1",
     "photos.openStrip": "orvia.photos.openStrip@1",
     "dir.exportImage": "orvia.fs.exportImage@1",
@@ -143,8 +144,8 @@ const methods = Object.freeze({
     "agent.conversation.deleteChat": "orvia.agent.conversation@1",
     "agent.conversation.forget": "orvia.agent.conversation@1"
 });
-const interactive = new Set(["orvia.fs.pickDirectory@1","orvia.fs.pickFile@1","orvia.permissions.openSettings@1","orvia.entries.placements.requestAdd@1","orvia.system.share@1","orvia.system.openURL@1","orvia.system.contacts.pick@1","orvia.system.calendar.draftEvent@1","orvia.system.timers.start@1","orvia.system.reminders.create@1","orvia.system.notifications.post@1","orvia.system.windows.open@1","orvia.system.windows.focus@1","orvia.agent.tasks@1","orvia.tasks.requestSchedule@1","orvia.tasks.cancelOwn@1","orvia.connectors.access@1","orvia.approvals.open@1","orvia.packages.requestInstall@1","orvia.packages.requestUninstall@1","orvia.packages.open@1","orvia.fs.exportImage@1","orvia.apps.requestUninstall@1","orvia.system.openPanel@1","orvia.fs.requestVolumeAccess@1","orvia.fs.openVolume@1"]);
-const acknowledgements = new Set(["orvia.packages.open@1","orvia.apps.requestUninstall@1","orvia.view.ready@1","orvia.view.requestKeyboard@1","orvia.view.setAppearance@1","orvia.system.searchWeb@1","orvia.fs.requestVolumeAccess@1"]);
+const interactive = new Set(["orvia.fs.pickDirectory@1","orvia.fs.pickFile@1","orvia.permissions.openSettings@1","orvia.entries.placements.requestAdd@1","orvia.system.share@1","orvia.system.openURL@1","orvia.system.contacts.pick@1","orvia.system.calendar.draftEvent@1","orvia.system.timers.start@1","orvia.system.reminders.create@1","orvia.system.notifications.post@1","orvia.system.windows.open@1","orvia.system.windows.focus@1","orvia.agent.tasks@1","orvia.tasks.requestSchedule@1","orvia.tasks.cancelOwn@1","orvia.connectors.access@1","orvia.approvals.open@1","orvia.packages.requestInstall@1","orvia.packages.requestUninstall@1","orvia.packages.open@1","orvia.packages.report@1","orvia.fs.exportImage@1","orvia.apps.requestUninstall@1","orvia.system.openPanel@1","orvia.fs.requestVolumeAccess@1","orvia.fs.openVolume@1"]);
+const acknowledgements = new Set(["orvia.packages.open@1","orvia.packages.report@1","orvia.apps.requestUninstall@1","orvia.view.ready@1","orvia.view.requestKeyboard@1","orvia.view.setAppearance@1","orvia.system.searchWeb@1","orvia.fs.requestVolumeAccess@1"]);
 const vendorId = id => text(id) && !/^orvia[.]/i.test(id) && /^[a-zA-Z][\w-]*(?:\.[a-zA-Z][\w-]*)+@[1-9][0-9]*$/.test(id);
 const publicNames = new Map(Object.entries(methods).map(([name,id])=>[id,name]));
 const operationId = key => Object.hasOwn(methods, key) ? methods[key] : key;
@@ -2424,6 +2425,10 @@ function packagesApi(invoke) {
         async open(id, options) {
             if (!text(id)) invalid();
             await call("open", {id}, options);
+        },
+        async report(id, options) {
+            if (!text(id)) invalid();
+            await call("report", {id}, options);
         },
         async installed(options) {
             const result = await call("installed", {}, options);
